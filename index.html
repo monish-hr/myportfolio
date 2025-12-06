@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Portfolio Maker | Create Your Professional Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Portfoli.io</span>
+            </div>
+            <nav class="nav-steps">
+                <button class="nav-btn active" data-step="personal"><i class="fa-regular fa-user"></i> Personal
+                    Info</button>
+                <button class="nav-btn" data-step="social"><i class="fa-solid fa-share-nodes"></i> Social Links</button>
+                <button class="nav-btn" data-step="skills"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Skills</button>
+                <button class="nav-btn" data-step="experience"><i class="fa-solid fa-building"></i> Experience</button>
+                <button class="nav-btn" data-step="projects"><i class="fa-solid fa-layer-group"></i> Projects</button>
+                <button class="nav-btn" data-step="jobs"><i class="fa-solid fa-user-plus"></i> Open Jobs</button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="generateBtn" class="primary-btn full-width">
+                    <i class="fa-solid fa-rocket"></i> Generate Portfolio
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Build Your Portfolio</h1>
+                <div class="actions">
+                    <button id="importLinkedInBtn" class="secondary-btn small"><i class="fa-brands fa-linkedin"></i>
+                        Auto-Fill from LinkedIn</button>
+                    <button id="previewBtn" class="secondary-btn small"><i class="fa-regular fa-eye"></i>
+                        Preview</button>
+                </div>
+            </header>
+
+            <div class="form-container">
+
+                <!-- Step 1: Personal Info -->
+                <section id="step-personal" class="form-step active">
+                    <h2>Personal Details</h2>
+                    <p class="subtitle">Let's start with the basics.</p>
+
+                    <!-- LinkedIn Import Box -->
+                    <div class="import-box">
+                        <div class="input-group full-width">
+                            <label><i class="fa-brands fa-linkedin"></i> Import from LinkedIn</label>
+                            <div class="row-input">
+                                <input type="url" id="linkedinImportUrl"
+                                    placeholder="Paste your LinkedIn URL here (e.g. linkedin.com/in/johndoe)">
+                                <button id="btnFetchLinkedin" class="primary-btn">Go</button>
+                            </div>
+                            <p class="hint-text">Enter your profile URL to auto-fill your portfolio details.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" placeholder="e.g. Sarah Jenkins">
+                        </div>
+                        <div class="input-group">
+                            <label>Professional Title</label>
+                            <input type="text" id="jobTitle" placeholder="e.g. Senior Technical Recruiter">
+                        </div>
+                        <div class="input-group full-width">
+                            <label>About Me</label>
+                            <textarea id="aboutMe" rows="4"
+                                placeholder="Write a brief professional summary..."></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" placeholder="sarah@example.com">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="location" placeholder="New York, NY">
+                        </div>
+                        <div class="input-group">
+                            <label>Profile Image URL</label>
+                            <input type="url" id="profileImage" placeholder="https://...">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 2: Social Links -->
+                <section id="step-social" class="form-step">
+                    <h2>Social Presence</h2>
+                    <p class="subtitle">Where can people find you?</p>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label><i class="fa-brands fa-linkedin"></i> LinkedIn URL</label>
+                            <input type="url" id="linkedinUrl" placeholder="linkedin.com/in/sarahjenkins">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-brands fa-github"></i> GitHub URL</label>
+                            <input type="url" id="githubUrl" placeholder="github.com/sarahj">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-globe"></i> Personal Website</label>
+                            <input type="url" id="websiteUrl" placeholder="sarahjenkins.com">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-folder-open"></i> Portfolio URL</label>
+                            <input type="url" id="portfolioUrl" placeholder="behance.net/sarahj">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Step 3: Skills -->
+                <section id="step-skills" class="form-step">
+                    <h2>Skills & Expertise</h2>
+                    <p class="subtitle">Add your top skills (comma separated).</p>
+                    <div class="input-group full-width">
+                        <label>Skills List</label>
+                        <textarea id="skillsList" rows="3"
+                            placeholder="Talent Acquisition, Technical Recruiting, HR Strategy, Employee Relations..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Step 4: Experience -->
+                <section id="step-experience" class="form-step">
+                    <div class="section-header">
+                        <h2>Work Experience</h2>
+                        <button class="icon-btn add-btn" onclick="addExperienceField()"><i class="fa-solid fa-plus"></i>
+                            Add</button>
+                    </div>
+                    <div id="experienceContainer" class="dynamic-list">
+                        <!-- Experience items will be added here -->
+                    </div>
+                </section>
+
+                <!-- Step 5: Projects -->
+                <section id="step-projects" class="form-step">
+                    <div class="section-header">
+                        <h2>Key Projects</h2>
+                        <button class="icon-btn add-btn" onclick="addProjectField()"><i class="fa-solid fa-plus"></i>
+                            Add</button>
+                    </div>
+                    <div id="projectsContainer" class="dynamic-list">
+                        <!-- Project items will be added here -->
+                    </div>
+                </section>
+
+                <!-- Step 6: Open Jobs -->
+                <section id="step-jobs" class="form-step">
+                    <div class="section-header">
+                        <h2>Open Positions</h2>
+                        <button class="icon-btn add-btn" onclick="addJobField()"><i class="fa-solid fa-plus"></i> Add
+                            Job</button>
+                    </div>
+                    <p class="subtitle">List jobs you are currently hiring for.</p>
+                    <div id="jobsContainer" class="dynamic-list">
+                        <!-- Job items will be added here -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Templates for Dynamic Fields (Hidden) -->
+    <template id="experienceTemplate">
+        <div class="card-item experience-item">
+            <div class="card-header">
+                <h3>New Role</h3>
+                <button class="delete-btn" onclick="this.closest('.experience-item').remove()"><i
+                        class="fa-solid fa-trash"></i></button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Job Title</label>
+                    <input type="text" class="exp-title" placeholder="Recruitment Manager">
+                </div>
+                <div class="input-group">
+                    <label>Company</label>
+                    <input type="text" class="exp-company" placeholder="Tech Corp">
+                </div>
+                <div class="input-group">
+                    <label>Start Date</label>
+                    <input type="text" class="exp-start" placeholder="Jan 2020">
+                </div>
+                <div class="input-group">
+                    <label>End Date</label>
+                    <input type="text" class="exp-end" placeholder="Present">
+                </div>
+                <div class="input-group full-width">
+                    <label>Description</label>
+                    <textarea class="exp-desc" rows="2" placeholder="Key responsibilities..."></textarea>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="jobTemplate">
+        <div class="card-item job-item">
+            <div class="card-header">
+                <h3>New Job Opening</h3>
+                <button class="delete-btn" onclick="this.closest('.job-item').remove()"><i
+                        class="fa-solid fa-trash"></i></button>
+            </div>
+            <div class="grid-2">
+                <div class="input-group">
+                    <label>Job Title</label>
+                    <input type="text" class="job-title" placeholder="Senior React Developer">
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" class="job-location" placeholder="Remote / New York">
+                </div>
+                <div class="input-group">
+                    <label>Date Posted</label>
+                    <input type="date" class="job-date">
+                </div>
+                <div class="input-group">
+                    <label>Experience Required</label>
+                    <input type="text" class="job-exp" placeholder="3-5 Years">
+                </div>
+                <div class="input-group">
+                    <label>Salary Range</label>
+                    <input type="text" class="job-salary" placeholder="$100k - $140k">
+                </div>
+                <div class="input-group">
+                    <label>Job Status</label>
+                    <select class="job-status">
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Contract">Contract</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Availability to Join</label>
+                    <select class="job-availability">
+                        <option value="Immediate">Immediate</option>
+                        <option value="15 Days">15 Days</option>
+                        <option value="30 Days">30 Days</option>
+                        <option value="45 Days">45 Days</option>
+                        <option value="60 Days">60 Days</option>
+                    </select>
+                </div>
+                <div class="input-group full-width">
+                    <label>Required Skills</label>
+                    <input type="text" class="job-skills" placeholder="React, Node.js, TypeScript">
+                </div>
+                <div class="input-group full-width">
+                    <label>Job Description</label>
+                    <textarea class="job-desc" rows="3" placeholder="Role overview..."></textarea>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
